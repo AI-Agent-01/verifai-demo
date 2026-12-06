@@ -1414,7 +1414,7 @@
           </div>
           <div class="ha-mcq-q">What's your approach for the bridge structure and piling, and why?</div>
           <div class="ha-mcq-sub">
-            <strong>VerifAI won't suggest an answer here.</strong> Type your own approach below. VerifAI will then talk it through with you against AS 5100 and the geotechnical report.
+            <strong>VerifAI won't suggest an answer here.</strong> Type your own approach below, or tap Jordan's prepared one. VerifAI will then talk it through with you against AS 5100 and the geotechnical report.
           </div>
         </div>
       `;
@@ -1549,9 +1549,38 @@
           Prepare a tender submission for the Swan River Crossings infrastructure project using our company documentation.
         </button>
       `;
+    } else if (haStage === "hal3-gate") {
+      haQuickReplies.innerHTML = sampleReplyHtml("approach", "Tap to send Jordan's prepared approach", SAMPLE_APPROACH);
+    } else if (haStage === "hal3-answer" && session.challenge) {
+      const answer = SAMPLE_ANSWERS[session.challenge.topic] || SAMPLE_ANSWERS.foundations;
+      haQuickReplies.innerHTML = sampleReplyHtml("answer", "Tap to send Jordan's prepared answer", answer);
     } else {
       haQuickReplies.innerHTML = "";
     }
+  }
+
+  // Demo shortcut for the two things Jordan writes. The words are a person's, prepared ahead, and they
+  // go through the same checks as typed text: VerifAI still writes none of it.
+  const SAMPLE_APPROACH =
+    "We propose an extradosed bridge with two river piers on hollow steel piles driven about 60 m, so fewer piers stand in the river and one channel stays open.";
+  const SAMPLE_ANSWERS = {
+    foundations: "The steel piles are driven about 60 m to found in the limestone, which leaves 48 m of embedment below the 12 m scour hole.",
+    scour: "We allow 5 m of further scour at each river pier and checked the 1-in-2000-year flood.",
+    navigation: "One navigation channel stays open throughout, with at least 9 m of vertical clearance for vessels under the deck.",
+    staging: "The new deck is built beside the existing bridge from a temporary jetty, so the road closure is limited to 2 weekends for the switchover.",
+    durability: "Piles in the splash zone get a 10 mm corrosion allowance and a coating, for the 100 year design life in AS 5100.",
+    environment: "Piling uses a soft start with a marine mammal observer, and stops if a dolphin enters the 500 m shutdown zone.",
+    heritage: "The 1939 timber bridge's heritage elements are recorded first, with Whadjuk Noongar Elders consulted before any works within 50 m.",
+    structure: "The extradosed deck spans about 110 m between two pylons, with low stay cables carrying the prestressed girder.",
+    "active-transport": "A 4 m shared path runs the full length of the deck, kept separate from traffic for pedestrians and cyclists."
+  };
+  function sampleReplyHtml(kind, label, text) {
+    return `
+      <button type="button" class="socratic-reply-btn sample-reply" data-ha-sample="${kind}" data-ha-reply="${escapeHtml(text)}">
+        <span class="sample-reply-tag">${escapeHtml(label)}</span>
+        <span class="sample-reply-text">${escapeHtml(text)}</span>
+      </button>
+    `;
   }
 
   function renderShimmerLines(statusText) {
